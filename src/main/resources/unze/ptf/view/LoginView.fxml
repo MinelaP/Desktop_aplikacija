@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane fx:id="rootPane" prefHeight="700.0" prefWidth="1000.0" styleClass="root-container" stylesheets="@login.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="unze.ptf.routevision_final.controller.LoginController">
+    <children>
+        <VBox alignment="CENTER" maxHeight="620.0" maxWidth="480.0" spacing="35.0" styleClass="login-card">
+            <padding>
+                <Insets bottom="60.0" left="50.0" right="50.0" top="60.0" />
+            </padding>
+            <children>
+
+                <VBox alignment="CENTER" spacing="15.0">
+                    <children>
+                        <StackPane>
+                            <children>
+                                <Circle radius="55.0" styleClass="logo-circle" />
+                                <Label style="-fx-font-size: 50px;" text="🚛" />
+                            </children>
+                        </StackPane>
+                        <VBox alignment="CENTER" spacing="5.0">
+                            <children>
+                                <Label styleClass="brand-initials" text="HN" />
+                                <Label styleClass="brand-name-sub" text="LOGISTICS" />
+                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2563eb" height="3.0" width="60.0" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="15.0">
+                    <children>
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label styleClass="input-label" text="Email adresa" />
+                                <TextField fx:id="emailField" prefHeight="50.0" promptText="ime@hn-logistics.com" styleClass="input-field" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label styleClass="input-label" text="Lozinka" />
+                                <PasswordField fx:id="passwordField" prefHeight="50.0" promptText="••••••••" styleClass="input-field" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label styleClass="input-label" text="Prijavi se kao" />
+                                <ComboBox fx:id="roleCombo" maxWidth="Infinity" prefHeight="50.0" styleClass="input-field">
+                                    <items>
+                                        <FXCollections fx:factory="observableArrayList">
+                                            <String fx:value="Admin" />
+                                            <String fx:value="Vozač" />
+                                        </FXCollections>
+                                    </items>
+                                </ComboBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="15.0">
+                    <children>
+                        <Button fx:id="loginButton" maxWidth="Infinity" onAction="#handleLogin" prefHeight="55.0" styleClass="login-button" text="PRISTUPI SISTEMU" />
+                        <Label fx:id="errorLabel" alignment="CENTER" styleClass="error-label" textAlignment="CENTER" wrapText="true" />
+                    </children>
+                </VBox>
+
+            </children>
+        </VBox>
+    </children>
+</StackPane>
